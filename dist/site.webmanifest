@@ -1,0 +1,13 @@
+{
+  "name": "ВЯЗ — мебельная фабрика",
+  "short_name": "ВЯЗ",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F7F3EC",
+  "theme_color": "#2E3B2C",
+  "icons": [
+    { "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

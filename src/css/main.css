@@ -1,0 +1,12 @@
+/*
+ * Точка входа стилей. Порядок важен:
+ * токены → сброс/база → раскладка → компоненты → секции.
+ * В dev-режиме браузер грузит @import напрямую,
+ * при сборке (npm run build) postcss-import склеивает всё в один файл,
+ * autoprefixer добавляет вендорные префиксы по .browserslistrc, cssnano минифицирует.
+ */
+@import "tokens.css";
+@import "base.css";
+@import "layout.css";
+@import "components.css";
+@import "sections.css";

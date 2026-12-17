@@ -1,0 +1,125 @@
+/* Переиспользуемые компоненты: логотип, кнопки, бургер, eyebrow, поля формы */
+
+/* ---------- LOGO ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--c-forest); }
+.logo:hover { color: var(--c-forest); }
+.logo__mark { width: 40px; height: 40px; flex-shrink: 0; }
+.logo__text { display: flex; flex-direction: column; line-height: 1; }
+.logo__name { font-size: 22px; font-weight: 800; letter-spacing: .12em; }
+.logo__sub { margin-top: 4px; white-space: nowrap; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-oak); }
+.logo--light, .logo--light:hover { color: var(--c-cream); }
+.logo--light .logo__sub { color: var(--c-amber); }
+
+/* ---------- EYEBROW ---------- */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c-oak);
+}
+.eyebrow--light { color: var(--c-amber); }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.btn:active { -webkit-transform: translateY(1px); transform: translateY(1px); }
+.btn--primary { background: var(--c-amber); color: var(--c-white); box-shadow: 0 10px 24px -12px rgba(200, 135, 62, .9); }
+.btn--primary:hover { background: var(--c-amber-dark); color: var(--c-white); }
+.btn--ghost { border-color: var(--c-forest); color: var(--c-forest); background: transparent; }
+.btn--ghost:hover { background: var(--c-forest); color: var(--c-cream); }
+.btn--sm { min-height: 42px; padding: 0 20px; font-size: 15px; }
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .6; pointer-events: none; }
+
+/* ---------- BURGER ---------- */
+.burger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 44px; height: 44px;   /* минимальная зона касания по WCAG */
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--c-forest);
+  -webkit-tap-highlight-color: transparent;
+}
+.burger__line {
+  display: block;
+  width: 20px; height: 2px;
+  margin: 2.5px 0;
+  border-radius: 2px;
+  background: var(--c-cream);
+  transition: transform .25s var(--ease), opacity .2s;
+}
+.burger[aria-expanded="true"] .burger__line:nth-child(1) { -webkit-transform: translateY(7px) rotate(45deg); transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger__line:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] .burger__line:nth-child(3) { -webkit-transform: translateY(-7px) rotate(-45deg); transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- FORM FIELDS ---------- */
+.field { margin-bottom: 16px; }
+.field__label { display: block; margin-bottom: 6px; font-size: var(--fs-sm); font-weight: 600; }
+.field__opt { font-weight: 400; color: var(--c-muted); }
+.field__input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+  font-size: 16px;            /* ≥16px — iOS Safari не зумит поле при фокусе */
+  line-height: 1.4;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field__input::-webkit-input-placeholder { color: #9A9E97; }
+.field__input::placeholder { color: #9A9E97; }
+.field__input:focus { outline: none; border-color: var(--c-amber); box-shadow: 0 0 0 4px rgba(200, 135, 62, .2); }
+.field__textarea { min-height: 96px; resize: vertical; }
+.field__select {
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232E3B2C' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.field__select::-ms-expand { display: none; }
+.field.is-invalid .field__input { border-color: var(--c-error); }
+.field__error { display: block; min-height: 0; margin-top: 4px; font-size: 13px; color: var(--c-error); }
+.field__error:empty { display: none; }
+
+.checkbox { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 20px; font-size: 13px; color: var(--c-muted); cursor: pointer; }
+.checkbox__input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--c-amber); }
+.checkbox a { text-decoration: underline; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- REVEAL-анимация при скролле ---------- */
+.js .reveal { opacity: 0; -webkit-transform: translateY(16px); transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .reveal.is-visible { opacity: 1; -webkit-transform: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; -webkit-transform: none; transform: none; transition: none; }
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

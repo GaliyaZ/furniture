@@ -1,0 +1,152 @@
+/* Контейнер, секции, шапка, подвал */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.container--narrow { max-width: calc(820px + var(--gutter) * 2); }
+
+.section { padding: var(--section-y) 0; }
+.section--alt { background: var(--c-sand); }
+.section--dark { background: var(--c-forest); color: var(--c-cream); }
+
+.section__head { max-width: 680px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section__title { font-size: var(--fs-h2); }
+.section__lead { margin-top: 16px; font-size: var(--fs-lg); color: var(--c-muted); }
+.section--dark .section__lead { color: rgba(247, 243, 236, .75); }
+
+/* ---------- HEADER ---------- */
+.header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-cream);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+/* Полупрозрачная «стеклянная» шапка только на десктопе:
+   backdrop-filter создаёт containing block для position:fixed,
+   что сломало бы мобильное меню внутри шапки. */
+@media (min-width: 1024px) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .header {
+      background: rgba(247, 243, 236, .88);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      backdrop-filter: saturate(160%) blur(12px);
+    }
+  }
+}
+.header.is-scrolled {
+  border-color: var(--c-border);
+  box-shadow: 0 6px 20px -16px rgba(0, 0, 0, .35);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  gap: 16px;
+}
+
+.header__actions { display: flex; align-items: center; gap: 12px; }
+.header__phone,
+.header .header__cta { display: none; } /* .header — чтобы перебить display у .btn */
+
+.header__phone { line-height: 1.2; text-align: right; }
+.header__phone-num { display: block; font-weight: 700; white-space: nowrap; }
+.header__phone-hint { display: block; font-size: 12px; color: var(--c-muted); }
+
+/* ---------- NAV (mobile: выезжающая панель) ---------- */
+.nav {
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px var(--gutter) 40px;
+  background: var(--c-cream);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  visibility: hidden;
+  opacity: 0;
+  -webkit-transform: translateY(-12px);
+  transform: translateY(-12px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s;
+}
+.nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.nav__list { display: flex; flex-direction: column; }
+.nav__link {
+  display: block;
+  padding: 14px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--c-border);
+}
+.nav__phone {
+  margin-top: 28px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--c-forest);
+}
+
+/* ---------- FOOTER ---------- */
+.footer { padding: 32px 0; background: var(--c-text); color: rgba(247, 243, 236, .8); }
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.footer__copy { font-size: var(--fs-sm); }
+.footer__phone { font-weight: 700; color: var(--c-cream); }
+
+/* ================== ≥ 768px ================== */
+@media (min-width: 768px) {
+  .header .header__cta { display: inline-flex; }
+  .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ================== ≥ 1024px: десктопное меню ================== */
+@media (min-width: 1024px) {
+  .header .burger { display: none; } /* .header — перебивает display из components.css */
+
+  .nav {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: none;
+    overflow: visible;
+    visibility: visible;
+    opacity: 1;
+    -webkit-transform: none;
+    transform: none;
+    transition: none;
+  }
+  .nav__list { flex-direction: row; gap: 4px; }
+  .nav__link {
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 0;
+    border-radius: var(--radius-sm);
+  }
+  .nav__link:hover { background: var(--c-sand); color: var(--c-text); }
+  .nav__phone { display: none; }
+}
+
+@media (min-width: 1200px) {
+  .header__phone { display: block; }
+}

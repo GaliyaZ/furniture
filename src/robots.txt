@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Sitemap: https://vyaz-mebel.ru/sitemap.xml
