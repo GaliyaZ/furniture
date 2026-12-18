@@ -121,11 +121,10 @@
   background-position: center;
   transition: transform .6s var(--ease);
 }
-/* Плейсхолдеры: замените на background-image: url("../img/works/01.webp") */
-.work__ph--a { background-image: linear-gradient(135deg, #8B5A2B 0%, #C8873E 55%, #EADFCF 100%); }
-.work__ph--b { background-image: linear-gradient(160deg, #6B7A5E 0%, #3D4B3A 100%); }
-.work__ph--c { background-image: linear-gradient(200deg, #EADFCF 0%, #C8873E 100%); }
-.work__ph--d { background-image: linear-gradient(120deg, #1F2420 0%, #6B7A5E 60%, #8B5A2B 100%); }
+.work__ph--a { background-image: linear-gradient(135deg, rgba(139, 90, 43, .28), rgba(200, 135, 62, .16) 55%, rgba(234, 223, 207, .12)), url("../img/kitchen.jpg"); }
+.work__ph--b { background-image: linear-gradient(160deg, rgba(107, 122, 94, .28), rgba(61, 75, 58, .2)), url("../img/wardrobe7.jpg"); }
+.work__ph--c { background-image: linear-gradient(200deg, rgba(234, 223, 207, .2), rgba(200, 135, 62, .18)), url("../img/childrens.jpg"); }
+.work__ph--d { background-image: linear-gradient(120deg, rgba(31, 36, 32, .32), rgba(107, 122, 94, .2) 60%, rgba(139, 90, 43, .18)), url("../img/tables.jpg"); }
 .work__caption {
   position: absolute;
   left: 0; right: 0; bottom: 0;
